@@ -280,7 +280,9 @@
 
       // Muestra el texto de respuesta
       cursor.remove();
-      burbuja.textContent = data.texto || "Sin respuesta";
+      // los errores del servidor (límite de mensajes, modelo caído, mensaje largo) llegan en "detail"
+      const detalle = typeof data.detail === "string" ? data.detail : (data.detail ? "Mensaje no válido (máximo 2000 caracteres)." : "");
+      burbuja.textContent = data.texto || detalle || "Sin respuesta";
       chat.scrollTop = chat.scrollHeight;
 
     } catch (err) {

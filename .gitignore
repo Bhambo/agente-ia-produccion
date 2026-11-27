@@ -4,3 +4,5 @@ __pycache__/
 notas/
 *.egg-info/
 .venv/
+!.env.example
+.pytest_cache/
